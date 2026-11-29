@@ -1,3 +1,21 @@
+2026-11-28  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* aclocal.m4: resync with my-autoconf
+
+	* COPYING, package/debian/changelog, package/debian/copyright,
+	  package/ded-12.0.spec:
+	bump
+
+2026-05-17  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* config.guess, config.sub: update to 2026-05-17
+
+2026-04-12  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* configure: regen
+
+	* aclocal.m4: resync with my-autoconf
+
 2025-09-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/debian/copyright: fix-URLs
@@ -612,7 +630,7 @@
 	* package/debian/rules, package/debian/copyright,
 	  package/debian/control, package/debian/changelog,
 	  package/debian/watch, package/debian/source/format:
-	RCS_BASE
+	debian build script
 
 2010-06-30  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -627,7 +645,7 @@
 
 2010-06-27  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/debian/docs: RCS_BASE
+	* package/debian/docs: debian build script
 
 2010-06-24  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -672,7 +690,7 @@
 
 2010-04-20  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/debian/compat: RCS_BASE
+	* package/debian/compat: debian build script
 
 2010-03-23  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -691,7 +709,7 @@
 	modify CF_FIND_TDLIB to allow td_lib to be a subdirectory of ded.  That
 	simplifies an RPM script.
 
-	* package/ded-12.0.spec: RCS_BASE
+	* package/ded-12.0.spec: RPM spec-file for DED
 
 	* makefile.in: remove an unused assignment for INSTALL_MAN
 
@@ -735,7 +753,7 @@
 
 2009-08-25  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.guess, config.sub: RCS_BASE
+	* config.guess, config.sub: configure utility-script
 
 2007-03-25  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -752,7 +770,7 @@
 
 2004-09-16  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* configure: RCS_BASE
+	* configure: configure-script
 
 	* aclocal.m4: update CF_CHECK_CACHE
 
@@ -1053,7 +1071,7 @@
 	duh.  I never did test with the .dir_colors file using names.  debugged this
 	on SCO, added the ability to use mixed case names.
 
-	* src/cnames.rc: RCS_BASE
+	* src/cnames.rc: sample $HOME/.dir_colors using names
 
 1999-08-07  Thomas E. Dickey  <dickey@clark.net>
 
@@ -1287,7 +1305,7 @@
 
 	* src/restat.c, src/dedtags.c, src/dedcolor.c: int vs size_t
 
-	* src/makefile.2nd: RCS_BASE
+	* src/makefile.2nd: second part of src/makefile
 
 	* src/makefile.in: first cut of restructuring
 
@@ -1305,13 +1323,27 @@
 
 	* makefile.in: add distclean rule
 
-	* aclocal.m4, user/makefile.in, src/makefile.in, certify/makefile.in,
-	  makefile.in, configure.in, test/makefile.in, src/modules:
-	RCS_BASE
+	* aclocal.m4: macros for DED configure script
+
+	* user/makefile.in: template for user/makefile
+
+	* src/makefile.in: template for src/makefile
+
+	* certify/makefile.in: template for certify/makefile
+
+	* makefile.in: template for ./makefile
+
+	* configure.in: template for DED configure script
+
+	* test/makefile.in: template for test/makefile
+
+	* src/modules: modules for ded.a
 
 1997-09-07  Thomas E. Dickey  <dickey@clark.net>
 
-	* mkdirs.sh, install-sh: RCS_BASE
+	* mkdirs.sh: script to make directory-hierarchy
+
+	* install-sh: install script
 
 1997-06-15  Thomas E. Dickey  <dickey@clark.net>
 
@@ -1477,7 +1509,7 @@
 
 1995-11-27  Thomas E. Dickey  <dickey@clark.net>
 
-	* src/ccodes.rc: RCS_BASE
+	* src/ccodes.rc: sample $HOME/.dir_colors using ANSI numeric coding
 
 1995-11-06  Thomas E. Dickey  <dickey@clark.net>
 
@@ -1920,7 +1952,7 @@
 
 	* src/dedview.c: recoded scale using boxchars module
 
-	* src/boxchars.c: RCS_BASE
+	* src/boxchars.c: encapsulate knowledge of box-characters
 
 	* src/ftree.c: use new module boxchars.c
 
@@ -2016,7 +2048,7 @@
 
 	* src/dedcolor.c: took out my trace (it works...)
 
-	* src/dedcolor.c: RCS_BASE
+	* src/dedcolor.c: first cut of module to cache color information
 
 	* src/ded2s.c: made 'executable()' public, as 'ded_access()'
 
@@ -2095,7 +2127,7 @@
 
 	* src/Makefile: added 'dedrc' to sources
 
-	* src/dedrc: RCS_BASE
+	* src/dedrc: sketch of bindings files
 
 	* user/ded.man: added notes about CTL/N, CTL/P for history
 	workaround for bug in Linux man-program in the chmod expression.
@@ -2146,13 +2178,13 @@
 
 	* src/ded.c: added quick hack to work on 'dedsize()'
 
-	* src/dedsize.c: RCS_BASE
+	* src/dedsize.c: code to manage ded's resize
 
 	* src/Makefile: added 'dedsize.c'
 
 	* test/Makefile: renamed edit_test.[sed/sh] to edittest.[sed/sh]
 
-	* test/edittest.sh: RCS_BASE
+	* test/edittest.sh: edits test-log to simplify comparison
 
 	* test/run_test.sh: renamed edit_test.sh to edittest.sh
 
@@ -2353,7 +2385,8 @@
 
 1993-11-23  dickey@software.org
 
-	* src/dedblip.c: RCS_BASE
+	* src/dedblip.c:
+	consolidates blip-logic to show a number, not simply a character.
 
 	* src/ded.h, src/Makefile: added 'dedblip.c'
 
@@ -2508,7 +2541,7 @@
 
 1993-05-06  dickey@software.org
 
-	* README: RCS_BASE
+	* README: brief description of DED
 
 1993-05-06  ste_cm@software.org
 
@@ -2516,7 +2549,7 @@
 
 1993-05-06  dickey@software.org
 
-	* COPYING: RCS_BASE
+	* COPYING: copyright notice for DED
 
 1993-05-06  ste_cm@software.org
 
@@ -2542,7 +2575,11 @@
 
 1993-05-06  dickey@software.org
 
-	* user/Makefile, certify/config.txt, certify/README: RCS_BASE
+	* user/Makefile: makefile for user-directory
+
+	* certify/config.txt: configuration requirements for DED
+
+	* certify/README: brief description of DED
 
 1993-05-06  ste_cm@software.org
 
@@ -2551,7 +2588,7 @@
 
 1993-05-06  dickey@software.org
 
-	* certify/Makefile: RCS_BASE
+	* certify/Makefile: makefile for certify directory
 
 1993-05-06  ste_cm@software.org
 
@@ -2560,7 +2597,7 @@
 
 1993-05-06  dickey@software.org
 
-	* certify/release.txt: RCS_BASE
+	* certify/release.txt: release history for DED
 
 1993-05-06  ste_cm@software.org
 
@@ -2810,7 +2847,7 @@
 
 1992-08-28  dickey@software.org
 
-	* test/test5.cmd: RCS_BASE
+	* test/test5.cmd: test-case for inline/history stuff
 
 	* src/dlog.c:
 	oops: made wrong test for updating 'cmd_ptr' in 'dlog_string()'
@@ -3064,7 +3101,8 @@
 
 	* src/Makefile: split-out:inline.c
 
-	* src/inline.c: RCS_BASE
+	* src/inline.c:
+	split out from 'dedline.c' so I can rewrite the memory-management of the replay-editing
 
 	* src/dedmake.c: split-out:inline.c
 
@@ -3127,7 +3165,7 @@
 
 	* src/ded.h: added 'history.c'
 
-	* src/history.c: RCS_BASE
+	* src/history.c: save/restore history records
 
 	* src/Makefile: added 'history.c'
 
@@ -3270,7 +3308,7 @@
 
 1992-07-23  dickey@software.org
 
-	* test/test4.cmd: RCS_BASE
+	* test/test4.cmd: regression case for renaming directories
 
 1992-07-23  ste_cm@software.org
 
@@ -3519,7 +3557,7 @@
 
 	* src/ded.h: made 'rescan()' private
 
-	* src/restat.c: RCS_BASE
+	* src/restat.c: split off restat-stuff from 'ded.c'
 
 	* src/ded.c, src/ded.h: split off 'dedmsgs.c', 'dedtags.c' & 'restat.c'
 
@@ -3543,7 +3581,7 @@
 
 	* src/dedview.c: split off 'restat.c'
 
-	* src/dedmsgs.c: RCS_BASE
+	* src/dedmsgs.c: write to message/status line
 
 1992-04-07  ste_cm@software.org
 
@@ -3554,7 +3592,7 @@
 
 1992-04-07  dickey@software.org
 
-	* src/dedtags.c: RCS_BASE
+	* src/dedtags.c: tags/grouping operations for DED
 
 1992-04-07  ste_cm@software.org
 
@@ -3723,7 +3761,7 @@
 
 	* src/ded.h, src/ded.c: split 'dedview.c' out of 'ded.c'
 
-	* src/dedview.c: RCS_BASE
+	* src/dedview.c: viewport functions for DED
 
 	* src/Makefile: split 'dedview.c' out of 'ded.c'
 
@@ -4141,7 +4179,7 @@
 
 1991-11-12  dickey@software.org
 
-	* test/traceback.sh: RCS_BASE
+	* test/traceback.sh: does a traceback, in case we blew it.
 
 1991-11-12  ste_cm@software.org
 
@@ -4152,7 +4190,7 @@
 
 1991-11-12  dickey@software.org
 
-	* test/walkback.sh: RCS_BASE
+	* test/walkback.sh: uses debugger to get a walkback, if core'd
 
 1991-10-22  dickey@software.org
 
@@ -4514,7 +4552,7 @@
 
 	* user/ded.man: fixed the stuff that shows backslashes
 
-	* user/ded.man: RCS_BASE
+	* user/ded.man: user manual for DED
 
 1991-09-09  dickey@software.org
 
@@ -5429,7 +5467,8 @@
 
 1990-02-01  dickey@software.org
 
-	* src/showpath.c: RCS_BASE
+	* src/showpath.c:
+	encapsulates display of long pathnames for 'ded' and 'ftree', using ellipsis as needed to truncate on the left or right.
 
 1990-02-01  ste_cm@software.org
 
@@ -5576,7 +5615,8 @@
 
 	* src/version.h: added special sort-keys '?' and newline.
 
-	* src/sortset.c: RCS_BASE
+	* src/sortset.c:
+	controls setting of sort-options & display/modification of preset option
 
 	* src/ded.c: broke out 'sortset()' module
 
@@ -6165,7 +6205,8 @@
 	* src/version.h:
 	added ctl/R command to provide per-directory read-selection expression
 
-	* src/dedread.c: RCS_BASE
+	* src/dedread.c:
+	module which encapsulates knowledge of read-selection expression
 
 	* src/ded.c: added CTL/R command to control read-selection
 
@@ -6223,7 +6264,7 @@
 
 1989-04-03  dickey@software.org
 
-	* test/README: RCS_BASE
+	* test/README: read-me file for the ded/test directory
 
 1989-04-03  ste_cm@software.org
 
@@ -6429,7 +6470,7 @@
 
 1989-03-24  dickey@software.org
 
-	* test/edittest.sed: RCS_BASE
+	* test/edittest.sed: sed-script for 'edittest.sh'
 
 1989-03-24  dickey@software.org
 
