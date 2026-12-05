@@ -24,7 +24,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: sortset.c,v 12.17 2025/01/07 01:20:39 tom Exp $")
+MODULE_ID("$Id: sortset.c,v 12.18 2026/12/05 00:02:00 tom Exp $")
 
 char sortc[128];
 
@@ -93,7 +93,6 @@ int
 sortget(RING * gbl, int c)
 {
     char bfr[80];
-    int j, k;
     unsigned m;
 
     if (c == '?') {
@@ -107,15 +106,21 @@ sortget(RING * gbl, int c)
     } else if (c == '\n') {
 	c = gbl->sortopt;
     } else if (c == ':') {
-	int y, x, done = FALSE, find, found;
+	int j;
+	int y, x;
+	int done = FALSE;
+	int find;
 
 	to_work(gbl, TRUE);
 	PRINTW("Sort:> ");
 	getyx(stdscr, y, x);
 	find = gbl->sortopt;
 	j = 0;
+
 	while (!done) {
-	    found = FALSE;
+	    int k;
+	    int found = FALSE;
+
 	    LOOP(m) {
 		if (*sort_msg[m] == find &&
 		    (strlen(sort_msg[m]) < (sizeof(bfr) - 1))) {

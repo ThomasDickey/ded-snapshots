@@ -104,7 +104,7 @@
 #include	<rcsdefs.h>
 #include	<sccsdefs.h>
 
-MODULE_ID("$Id: dedscan.c,v 12.55 2025/01/07 01:19:00 tom Exp $")
+MODULE_ID("$Id: dedscan.c,v 12.56 2026/12/05 00:46:12 tom Exp $")
 
 #define	N_UNKNOWN	-1	/* name does not exist */
 #define	N_FILE		0	/* a file (synonym for 'common==0') */
@@ -121,7 +121,7 @@ static ORDER_T dir_order;
  * Find a given name in the display list, returning -1 if not found, or index.
  */
 static int
-lookup(RING * gbl, const char *name)
+lookup(const RING * gbl, const char *name)
 {
     unsigned j;
 
@@ -167,7 +167,7 @@ alloc_name(FLIST * f_, const char *name)
 static void
 ReZero(FLIST * f_)
 {
-    char *name = f_->z_name;
+    const char *name = f_->z_name;
     Zero(f_);
     alloc_name(f_, name);
 }
@@ -180,7 +180,7 @@ ReZero(FLIST * f_)
  * For a given name, update/append to the display-list the new FLIST data.
  */
 static void
-append(RING * gbl, const char *name, FLIST * f_)
+append(RING * gbl, const char *name, const FLIST * f_)
 {
     FLIST *ptr;
     int have = lookup(gbl, name);
@@ -221,7 +221,7 @@ append(RING * gbl, const char *name, FLIST * f_)
  * symbolic link.
  */
 static int
-dedstat(RING * gbl, const char *name, FLIST * f_)
+dedstat(const RING * gbl, const char *name, FLIST * f_)
 {
 #ifdef	S_IFLNK
     int len;
@@ -307,7 +307,7 @@ dedscan(RING * gbl)
     int argc = gbl->top_argc;
     char **argv = gbl->top_argv;
     DIR *dp;
-    DirentT *de;
+    const DirentT *de;
     int j, k;
     unsigned n;
     int common = -1;
@@ -345,7 +345,6 @@ dedscan(RING * gbl)
 
 	    if ((dp = opendir(".")) != NULL) {
 		size_t len1;
-		size_t len2;
 
 		len1 = strlen(strcpy(name, gbl->new_wd));
 
@@ -353,19 +352,21 @@ dedscan(RING * gbl)
 		    name[len1++] = '/';
 		    name[len1] = EOS;
 		}
+
 		while ((de = readdir(dp)) != NULL) {
-		    s = de->d_name;
-		    len2 = strlen(s);
+		    const char *ss = de->d_name;
+		    size_t len2 = strlen(ss);
+
 		    if (len1 + len2 + 1 >= sizeof(name))
 			continue;
-		    if (*s == '.' && !gbl->A_opt)
+		    if (*ss == '.' && !gbl->A_opt)
 			continue;
-		    if (!ok_scan(gbl, s))
+		    if (!ok_scan(gbl, ss))
 			continue;
-		    j = argstat(gbl, strcpy(name + len1, s), TRUE, FALSE);
-		    if (!dotname(s)
+		    j = argstat(gbl, strcpy(name + len1, ss), TRUE, FALSE);
+		    if (!dotname(ss)
 			&& j > 0
-			&& lookup(gbl, s) >= 0) {
+			&& lookup(gbl, ss) >= 0) {
 			ft_insert(name);
 		    }
 		}
@@ -478,7 +479,7 @@ dedscan(RING * gbl)
 #define	LAST(p)	p(gbl->new_wd, name, &(f_->z_vers), &(f_->z_time), &(f_->z_lock))
 
 void
-statSCCS(RING * gbl, const char *name, FLIST * f_)
+statSCCS(const RING * gbl, const char *name, FLIST * f_)
 {
     if (gbl->Z_opt) {
 	if (isFILE(f_->s.st_mode)) {
@@ -511,7 +512,7 @@ statSCCS(RING * gbl, const char *name, FLIST * f_)
 void
 statLINE(RING * gbl, unsigned j)
 {
-    char *path = gNAME(j);
+    const char *path = gNAME(j);
     FLIST *blok = &gENTRY(j);
     int flag = gFLAG(j);
     ORDER_T dord = gDORD(j);
@@ -528,7 +529,7 @@ statLINE(RING * gbl, unsigned j)
 void
 statMAKE(RING * gbl, mode_t mode)
 {
-    static char null[] = "";
+    static const char null[] = "";
     int x;
 
     if (mode) {

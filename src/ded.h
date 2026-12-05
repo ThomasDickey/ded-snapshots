@@ -23,7 +23,7 @@
 
 #ifdef	MAIN
 #if	!defined(NO_IDENT)
-static const char ded_h[] = "$Id: ded.h,v 12.77 2021/03/28 19:57:09 tom Exp $";
+static const char ded_h[] = "$Id: ded.h,v 12.78 2026/12/05 00:44:19 tom Exp $";
 #endif
 #endif	/* MAIN */
 
@@ -257,8 +257,8 @@ extern	int	user_says(
 		int	ok);
 
 extern	unsigned findFILE(
-		RING *	gbl,
-		char *	name);
+		const RING * gbl,
+		const char * name);
 
 extern	void	showSCCS(
 		RING *	gbl);
@@ -273,8 +273,8 @@ extern	void	resleep(
 		void (*func)	(RING* g));
 
 extern	char	*fixname(
-		RING *	gbl,
-		unsigned	j);
+		const RING * gbl,
+		unsigned j);
 
 extern	void	fixtime(
 		RING *	gbl,
@@ -384,8 +384,8 @@ extern	void	init_scan(
 		RING *	gbl);
 
 extern	int	ok_scan(
-		RING *	gbl,
-		char *	name);
+		const RING * gbl,
+		const char * name);
 
 /* *** "dedring.c" *** */
 extern	RING	*ring_alloc(void);
@@ -416,8 +416,8 @@ extern	char *	ring_path(
 
 extern	void	ring_rename(
 		RING *	gbl,
-		char *	oldname,
-		char *	newname);
+		const char * oldname,
+		const char * newname);
 
 extern	void	ring_tags(void);
 
@@ -426,8 +426,8 @@ extern	int	dedscan(
 		RING *	gbl);
 
 extern	void	statSCCS(
-		RING *	gbl,
-		const char *	name,
+		const RING * gbl,
+		const char * name,
 		FLIST *	f_);
 
 extern	void	statLINE(
@@ -461,9 +461,9 @@ extern	void	dedsize(
 
 /* *** "dedsort.c" *** */
 extern	int	dedsort_cmp(
-		RING *	gbl,
-		const FLIST *	p1,
-		const FLIST *	p2);
+		const RING * gbl,
+		const FLIST * p1,
+		const FLIST * p2);
 
 extern	void	dedsort(
 		RING *	gbl);
@@ -515,7 +515,7 @@ extern	void	to_work(
 		int	clear_it);
 
 extern	int	to_file(
-		RING *	gbl);
+		const RING * gbl);
 
 extern	void	scroll_to_file(
 		RING *	gbl,
@@ -601,8 +601,8 @@ extern	void	ded2s(
 		int	len);
 
 extern	int	ded_access(
-		Stat_t *	sb,
-		mode_t	mask);
+		const Stat_t * sb,
+		mode_t mask);
 
 #define ded_blocks(sb) fileblocks(sb)
 
@@ -615,12 +615,12 @@ extern	int	has_extended_acl(
 
 /* *** "dlog.c" *** */
 extern	void	dlog_read(
-		char *	name);
+		const char * name);
 
 extern	char	*dlog_open(
-		char *	name,
-		int	argc,
-		char **	argv);
+		const char * name,
+		int argc,
+		char ** argv);
 
 extern	void	dlog_reopen(void);
 
@@ -682,8 +682,8 @@ extern	void	ft_rename(
 		char *	newname);
 
 extern	void	ft_read(
-		char *	first,
-		char *	home_dir);
+		const char * first,
+		const char * home_dir);
 
 #ifdef	SIGWINCH
 extern	int	ft_resize(void);
@@ -704,15 +704,15 @@ extern	void	ft_set_levels (
 		int	levels);
 
 extern	int	ft_stat(
-		char *	name,
-		char *	leaf);
+		const char * name,
+		const char * leaf);
 
 extern	void	ft_write(void);
 
 /* *** "history.c" *** */
 extern	void	put_history(
-		HIST **	table,
-		char *	text);
+		HIST ** table,
+		const char * text);
 
 extern	char *	get_history(
 		HIST *	table,
@@ -769,10 +769,10 @@ extern	int	inline_hidden(void);
 
 /* *** "showpath.c" *** */
 extern	void	showpath(
-		char *	path,
-		int	level,
-		int	base,
-		int	margin);
+		const char * path,
+		int level,
+		int base,
+		int margin);
 
 /* *** "sortset.c" *** */
 extern	char	sortc[];

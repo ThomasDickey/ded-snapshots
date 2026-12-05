@@ -12,7 +12,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedmsgs.c,v 12.13 2025/01/07 01:17:25 tom Exp $")
+MODULE_ID("$Id: dedmsgs.c,v 12.14 2026/12/04 21:54:52 tom Exp $")
 
 /*
  * Clear the message-line
@@ -53,7 +53,7 @@ static const char *
 err_msg(const char *msg)
 {
     static char *bfr;
-    char *text = strerror(errno);
+    const char *text = strerror(errno);
 
     if (bfr == NULL)
 	bfr = malloc(BUFSIZ);

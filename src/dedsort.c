@@ -45,7 +45,7 @@
 #define	QSORT_SRC	FLIST
 #include	<td_qsort.h>
 
-MODULE_ID("$Id: dedsort.c,v 12.20 2025/01/07 01:21:19 tom Exp $")
+MODULE_ID("$Id: dedsort.c,v 12.21 2026/12/05 00:46:53 tom Exp $")
 
 #define	CHECKED(p)	(p->z_time == p->s.st_mtime)
 #define	CMPF(f)	(f(&(p1->s)) > f(&(p2->s)) ? -1 : (f(&(p1->s)) < f(&(p2->s)) ? 1 : 0))
@@ -85,7 +85,7 @@ f_type(char *s)
  * equivalent, +/- according to the direction of the inequality.
  */
 int
-dedsort_cmp(RING * gbl,
+dedsort_cmp(const RING * gbl,
 	    const FLIST * p1,
 	    const FLIST * p2)
 {
@@ -279,7 +279,7 @@ void
 dedsort(RING * gbl)
 {
     if (gbl->numfiles > 1) {
-	char *name = cNAME;
+	const char *name = cNAME;
 	local = gbl;
 	qsort((char *) gbl->flist, (size_t) gbl->numfiles, sizeof(FLIST), compare);
 	gbl->curfile = (unsigned) findFILE(gbl, name);

@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 12.13 2020/12/08 00:14:02 tom Exp $
+# $Id: makefile.in,v 12.14 2026/12/04 21:32:26 tom Exp $
 # Top-level make-file for DED
 
 ####### (Environment) ##########################################################
@@ -54,8 +54,7 @@ sources::	$(MFILES)
 	cd test &&	$(MAKE) $(MAKE_OPTS) $@
 	cd user &&	$(MAKE) $(MAKE_OPTS) $@
 
-lint.out\
-lincnt.out:	$(MFILES)
+lint:		$(MFILES)
 	cd src &&	$(MAKE) $(MAKE_OPTS) $@
 
 clean\

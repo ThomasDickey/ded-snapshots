@@ -38,7 +38,7 @@
 #include	"ded.h"
 #include	<time.h>
 
-MODULE_ID("$Id: dlog.c,v 12.30 2025/01/07 01:22:02 tom Exp $")
+MODULE_ID("$Id: dlog.c,v 12.31 2026/12/05 01:58:39 tom Exp $")
 
 #define	NOW		time((time_t *)0)
 
@@ -84,11 +84,10 @@ find_ending(char *s)
 static void
 trim_ending(DYN * p)
 {
-    char *s = find_ending(dyn_string(p));
-    size_t len;
+    const char *s = find_ending(dyn_string(p));
 
     if (s != NULL) {
-	len = strlen(s);
+	size_t len = strlen(s);
 	while (len-- != 0)
 	    (void) dyn_trim1(p);
     }
@@ -100,7 +99,7 @@ trim_ending(DYN * p)
 static void
 convert_newline(DYN ** p)
 {
-    char *s = find_ending(dyn_string(*p));
+    const char *s = find_ending(dyn_string(*p));
 
     if (s != NULL && *s == '\n') {
 	trim_ending(*p);
@@ -115,7 +114,7 @@ convert_newline(DYN ** p)
 static void
 supply_newline(DYN ** p)
 {
-    char *s = find_ending(dyn_string(*p));
+    const char *s = find_ending(dyn_string(*p));
     if (s != NULL && strcmp(s, "\\n"))
 	*p = dyn_append_c(*p, '\n');
 }
@@ -133,7 +132,7 @@ static void
 flush_pending(int new_line)
 {
     if (log_fp) {
-	char *s = dyn_string(pending);
+	const char *s = dyn_string(pending);
 	if (s != NULL && *s != EOS) {
 	    FPRINTF(log_fp, "%s%s", s, new_line ? "\n" : "");
 	    dyn_init(&pending, 1);
@@ -228,7 +227,7 @@ read_char(RING * gbl, int *count_)
 }
 
 static int
-record_char(int c, int *count_, int begin)
+record_char(int c, const int *count_, int begin)
 {
     if (log_fp) {
 	char *s;
@@ -254,7 +253,7 @@ record_char(int c, int *count_, int begin)
  * processes.
  */
 void
-dlog_read(char *name)
+dlog_read(const char *name)
 {
     if (!(cmd_fp = fopen(name, "r")))
 	failed(name);
@@ -266,13 +265,14 @@ dlog_read(char *name)
  * Open/append to log-file
  */
 char *
-dlog_open(char *name, int argc, char **argv)
+dlog_open(const char *name, int argc, char **argv)
 {
-    int j;
 
     if (name != NULL && *name != EOS && ((int) strlen(name) < MAXPATHLEN)) {
+	int j;
 	char temp[MAXPATHLEN];
-	abspath(name = strcpy(temp, name));
+
+	name = abspath(strcpy(temp, name));
 	if (!(log_fp = fopen(name, "a+")))
 	    failed(name);
 
@@ -342,9 +342,9 @@ dlog_char(RING * gbl, int *count_, int begin)
 void
 dlog_prompt(RING * gbl, const char *prompt, int row)
 {
-    int y, x;
-
     if (prompt != NULL) {
+	int y, x;
+
 	if (row >= 0) {
 	    markC(gbl, TRUE);
 	    move(row, 0);

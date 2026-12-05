@@ -40,7 +40,7 @@
  */
 #include	"ded.h"
 
-MODULE_ID("$Id: deddoit.c,v 12.27 2020/05/01 23:07:35 tom Exp $")
+MODULE_ID("$Id: deddoit.c,v 12.28 2026/12/05 00:30:56 tom Exp $")
 
 /*
  * Return a pointer to a leaf of a given name
@@ -81,9 +81,9 @@ subroot(char *name)
 static DYN *
 Expand(RING * gbl, int code, DYN * subs)
 {
-    char *cur_name = cNAME;
-    Stat_t *cur_stat = &cSTAT;
-    FLIST *cur_item = &cENTRY;
+    const char *cur_name = cNAME;
+    const Stat_t *cur_stat = &cSTAT;
+    const FLIST *cur_item = &cENTRY;
     char temp[MAXPATHLEN];
     char name[MAXPATHLEN];
     const char *from;
@@ -176,7 +176,7 @@ deddoit(RING * gbl, int key, int sense)
 {
     char prompt[80];
     static DYN *Subs;
-    int c, j;
+    int j;
     char *s, *d;
 
     dyn_init(&Subs, BUFSIZ);
@@ -191,10 +191,11 @@ deddoit(RING * gbl, int key, int sense)
     FORMAT(prompt, "%c Command: ", gbl->clr_sh ? '%' : '!');
 
     if ((key != '.') || (*dyn_string(gbl->cmd_sh) == EOS)) {
+	int c = FALSE;
+
 	if (key == ':')
 	    Subs = dyn_append(Subs, dyn_string(gbl->cmd_sh));
 
-	c = FALSE;
 	if (!(s = dlog_string(gbl, prompt, -1, &Subs, (DYN **) 0,
 			      &cmd_history, EOS, 0))) {
 	    showC(gbl);

@@ -24,10 +24,10 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedmake.c,v 12.15 2019/12/02 01:34:38 tom Exp $")
+MODULE_ID("$Id: dedmake.c,v 12.16 2026/12/04 21:54:52 tom Exp $")
 
 static int
-makeit(RING * gbl, char *name, mode_t mode, int hard)
+makeit(RING * gbl, const char *name, mode_t mode, int hard)
 {
     int fid;
 

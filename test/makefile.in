@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 12.3 2020/12/08 00:18:26 tom Exp $
+# $Id: makefile.in,v 12.4 2026/12/04 21:31:51 tom Exp $
 # make-file for testing unix directory editor
 
 ####### (Environment) ##########################################################
@@ -31,6 +31,5 @@ clean::				; -$(RM) $(CLEAN) *.tmp
 clean::				; -$(RM) -r junk*
 distclean:	clean
 sources:	$(SOURCES)
-lint.out:
-lincnt.out:
+lint:
 check:		$(SOURCES)	; $(RUN_TESTS)

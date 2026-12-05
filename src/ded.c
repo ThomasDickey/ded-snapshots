@@ -178,7 +178,7 @@
 
 #include <locale.h>
 
-MODULE_ID("$Id: ded.c,v 12.93 2025/01/07 01:17:25 tom Exp $")
+MODULE_ID("$Id: ded.c,v 12.94 2026/12/05 00:07:40 tom Exp $")
 
 #define	EDITOR	DEFAULT_EDITOR
 #define	BROWSE	DEFAULT_BROWSE
@@ -226,7 +226,7 @@ edithead(RING * gbl,
 	 char *leaf)		/* receives destination-leaf */
 {
     Stat_t sb;
-    char *s;
+    const char *s;
 
     if (cLTXT != NULL) {
 	dlog_comment("try to edit link-head \"%s\"\n", cLTXT);
@@ -298,9 +298,8 @@ failed(const char *msg)
 	(void) cmdch((int *) 0);
     }
     to_exit(msg != NULL);
-    if (msg)
-	FPRINTF(debug_fp, "-------- \n?? %-79s\n-------- \n", msg);
     if (msg) {
+	FPRINTF(debug_fp, "-------- \n?? %-79s\n-------- \n", msg);
 	(void) fflush(debug_fp);
 	if (debug > 2)
 	    abort();
@@ -315,10 +314,11 @@ failed(const char *msg)
 int
 user_says(RING * gbl, int ok)
 {
-    char *s;
     static DYN *reply;
 
     if (!ok) {
+	const char *s;
+
 	dyn_init(&reply, 8);
 	if ((s = dlog_string(gbl, "Are you sure (y/n)? ", -1, &reply,
 			     (DYN **) 0, NO_HISTORY, EOS, -8)) != NULL)
@@ -334,7 +334,7 @@ user_says(RING * gbl, int ok)
  * strings in 'txtalloc()' are uniquely determined by their address.
  */
 unsigned
-findFILE(RING * gbl, char *name)
+findFILE(const RING * gbl, const char *name)
 {
     unsigned j;
     for_each_file(gbl, j)
@@ -345,7 +345,7 @@ findFILE(RING * gbl, char *name)
 
 #ifdef	Z_RCS_SCCS
 static int
-needSCCS(RING * gbl, int c)
+needSCCS(const RING * gbl, int c)
 {
     return (!gbl->Z_opt && (strchr("vyZz", c) != NULL));
 }
@@ -353,9 +353,9 @@ needSCCS(RING * gbl, int c)
 void
 showSCCS(RING * gbl)
 {
-    unsigned j;
-
     if (!gbl->Z_opt) {		/* catch up */
+	unsigned j;
+
 	set_dedblip(gbl);
 	gbl->Z_opt = -1;
 	for_each_file(gbl, j) {
@@ -474,9 +474,10 @@ static RING *
 pattern_args(RING * gbl, char *path)
 {
     char *pattern = NULL;
-    RING *tmp;
 
     while (dedread(gbl, &pattern, FALSE)) {
+	RING *tmp;
+
 	if ((tmp = new_args(gbl, path, 'E', 1, 3, TRUE, pattern)) != NULL)
 	    return (tmp);
     }
@@ -487,7 +488,7 @@ pattern_args(RING * gbl, char *path)
 static RING *
 rescan(RING * gbl, int fwd)
 {
-    char *cur_name = gbl->numfiles ? cNAME : NULL;
+    const char *cur_name = gbl->numfiles ? cNAME : NULL;
 
     set_dedblip(gbl);
     init_tags(gbl);
@@ -510,7 +511,7 @@ rescan(RING * gbl, int fwd)
  * Apollo, we may have names with '$' and other special characters.
  */
 char *
-fixname(RING * gbl, unsigned j)
+fixname(const RING * gbl, unsigned j)
 {
     static char nbfr[MAXPATHLEN];
     (void) name2s(nbfr, sizeof(nbfr), gNAME(j), TRUE);
@@ -668,7 +669,7 @@ new_tree(RING * gbl, char *path, int cmd)
  * Invoke a new copy of 'ded'
  */
 static void
-new_process(RING * gbl, char *path)
+new_process(RING * gbl, const char *path)
 {
     int y, x;
 
@@ -687,7 +688,7 @@ new_process(RING * gbl, char *path)
 }
 
 static void
-trace_pipe(char *arg)
+trace_pipe(const char *arg)
 {
     if (debug) {
 	if (debug > 1) {
@@ -831,7 +832,7 @@ inline_command(RING * gbl, int c)
 static void
 init_debug(void)
 {
-    char *s = getenv("DED_DEBUG");
+    const char *s = getenv("DED_DEBUG");
     if (s != NULL)
 	debug = atoi(s);
 
@@ -1043,9 +1044,9 @@ _MAIN
     /* protect against pipes */
     if (!isatty(fileno(stdin))) {
 # if defined(HAVE_TTYNAME)
-	char *tty = ttyname(fileno(stderr));
+	const char *tty = ttyname(fileno(stderr));
 # else
-	char *tty = "/dev/tty";
+	const char *tty = "/dev/tty";
 # endif
 	if ((freopen(tty, "r", stdin)) == NULL
 	    || !isatty(fileno(stdin)))

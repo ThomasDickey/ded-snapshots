@@ -23,7 +23,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedsigs.c,v 12.14 2010/05/25 00:30:13 tom Exp $")
+MODULE_ID("$Id: dedsigs.c,v 12.15 2026/12/04 22:00:25 tom Exp $")
 
 static int caught;		/* counts number of interrupts */
 static int init = -1;		/* last-flag, to prevent redundant 'signal()' */
@@ -42,7 +42,7 @@ SIGNAL_FUNC(intr_catcher)
 static
 SIGNAL_FUNC(dedquit)
 {
-    static char msg[] = "** quit **";
+    static const char msg[] = "** quit **";
     char temp[BUFSIZ];
 
     (void) strcpy(temp, msg);

@@ -18,20 +18,20 @@
  */
 #include	"ded.h"
 
-MODULE_ID("$Id: deduniq.c,v 12.9 2012/01/13 18:58:19 tom Exp $")
+MODULE_ID("$Id: deduniq.c,v 12.10 2026/12/05 00:27:50 tom Exp $")
 
 void
 deduniq(RING * gbl, int level)
 {
-    unsigned j, k;
-    int old, tmp;
+    unsigned j;
+    int old;
 
     set_dedblip(gbl);
     gbl->tagsort = FALSE;	/* don't confuse 'dedsort_cmp()' */
 
     for (j = (unsigned) (level > 1), old = FALSE; j < gbl->numfiles; j++) {
-
-	k = (level > 1) ? j - 1 : gbl->curfile;
+	int tmp;
+	unsigned k = (level > 1) ? j - 1 : gbl->curfile;
 
 	if ((tmp = (k == j)) != 0) {
 	    put_dedblip('*');

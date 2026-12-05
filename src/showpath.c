@@ -22,12 +22,12 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: showpath.c,v 12.13 2014/07/22 18:23:36 tom Exp $")
+MODULE_ID("$Id: showpath.c,v 12.14 2026/12/04 23:56:31 tom Exp $")
 
 #define	DOTLEN	((int)sizeof(ellipsis)-1)
 
 void
-showpath(char *path,		/* pathname to display */
+showpath(const char *path,	/* pathname to display */
 	 int level,		/* level we must show */
 	 int base,		/* first-level to highlight */
 	 int margin)		/* space to allow on right */
@@ -35,13 +35,13 @@ showpath(char *path,		/* pathname to display */
     static char the_host[MAXPATHLEN];
     static char ellipsis[] = "...";
     static int len_host;
-    char *s = path;
+    const char *s = path;
     int marker = (base == -1);
     int cols;
     int len = (int) strlen(s);
     int left = 0;
     int hilite = FALSE;
-    char *d = s + len;
+    const char *d = s + len;
     char *t;
     int y, x;
 

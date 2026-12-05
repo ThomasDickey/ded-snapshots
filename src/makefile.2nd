@@ -1,5 +1,5 @@
 
-# $Id: makefile.2nd,v 12.7 2020/12/08 00:11:25 tom Exp $
+# $Id: makefile.2nd,v 12.8 2026/12/04 21:33:43 tom Exp $
 # second part of MAKE-file for directory editor
 
 MAIN_C	= $(THIS).c $(CSRC)
@@ -16,7 +16,7 @@ distclean:	clean		; -$(RM) $(ALL)
 check:
 sources:	$(SOURCES)
 
-lint.out:	$(MAIN_C)	; $(DATE); $(LINT) $(LINTOPTS) $(MAIN_C) >>$@
+lint:		$(MAIN_C)	; $(LINT) $(LINTOPTS) $(MAIN_C)
 tags:		$(MAIN_C)	; $(CTAGS) $(MAIN_C)
 
 ####### (Details of Productions) ###############################################

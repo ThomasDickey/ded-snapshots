@@ -1,3 +1,34 @@
+2026-12-04  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/debian/changelog, package/ded-12.0.spec: bump
+
+	* src/dlog.c, src/dedview.c: cppcheck
+
+	* configure: regen
+
+	* aclocal.m4: add --enable-local-tdlib option
+
+	* src/dedsort.c, src/dedscan.c, src/ded.h, src/dedring.c, src/dedtype.c,
+	  src/dedline.c, src/dedfind.c, src/deddoit.c, src/dedcolor.c,
+	  src/deduniq.c, src/ftree.c, src/history.c, src/ded.c, src/inline.c,
+	  src/sortset.c, src/showpath.c, src/dedsigs.c, src/dedmake.c,
+	  src/dedmsgs.c, src/dedread.c, src/ded2s.c:
+	cppcheck
+
+	* src/makefile.2nd, makefile.in, test/makefile.in:
+	rename lint.out target to just lint
+
+2026-12-02  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* user/ded.man, package/debian/copyright, aclocal.m4, COPYING:
+	license consolidation
+
+2026-12-01  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* configure: regen
+
+	* configure.in: autoupdate
+
 2026-11-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* aclocal.m4: resync with my-autoconf

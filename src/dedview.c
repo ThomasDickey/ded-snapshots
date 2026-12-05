@@ -28,7 +28,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedview.c,v 12.51 2025/01/07 01:19:21 tom Exp $")
+MODULE_ID("$Id: dedview.c,v 12.52 2026/12/05 01:46:53 tom Exp $")
 
 #define	MINLIST	2		/* minimum length of file-list + header */
 #define	MINWORK	3		/* minimum size of work-area */
@@ -109,7 +109,7 @@ save_view(RING * gbl)
  * Also, set 'last_row' to the row number of the first line after the viewport.
  */
 static void
-setup_view(RING * gbl)
+setup_view(const RING * gbl)
 {
     unsigned j = curview + 1;
 
@@ -178,10 +178,10 @@ ring_view(void)
 static RING *
 quit_view(RING * gbl)
 {
-    unsigned j;
-
     TRACE(("quit_view %d of %d\n", curview, maxview));
     if (maxview > 1) {
+	unsigned j;
+
 	maxview--;
 	for (j = curview; j < maxview; j++)
 	    viewlist[j] = viewlist[j + 1];
@@ -279,7 +279,7 @@ show_line(VIEW * vp, unsigned j)
  * Display all files in the current viewport
  */
 static void
-show_view(RING * gbl)
+show_view(const RING * gbl)
 {
     unsigned j;
 
@@ -297,11 +297,11 @@ show_view(RING * gbl)
  * Update the number-of-files-tagged display in the given viewport header
  */
 static void
-show_what(VIEW * vp)
+show_what(const VIEW * vp)
 {
-    RING *gbl = vp->gbl;
+    const RING *gbl = vp->gbl;
     char buffer[80];
-    static char datechr[] = "acm";
+    static const char datechr[] = "acm";
     int y, x;
 
     move((int) vp->base_row, 0);
@@ -335,7 +335,7 @@ show_what(VIEW * vp)
  * Recompute viewport line-limits for forward/backward scrolling
  */
 static void
-forward(RING * gbl, int n)
+forward(const RING * gbl, int n)
 {
     TRACE(("forward %d\n", n));
     setup_view(gbl);
@@ -349,7 +349,7 @@ forward(RING * gbl, int n)
 }
 
 static void
-backward(RING * gbl, int n)
+backward(const RING * gbl, int n)
 {
     TRACE(("backward %d\n", n));
     setup_view(gbl);
@@ -425,7 +425,7 @@ to_work(RING * gbl, int clear_it)
  * Scroll, as needed, to put current-file in the window
  */
 int
-to_file(RING * gbl)
+to_file(const RING * gbl)
 {
     int code;
 
@@ -651,13 +651,14 @@ void
 showFILES(RING * gbl, int reset_cols)
 {
     unsigned current = curview;
-    int j;
     unsigned k;
 
     TRACE(("showFILES(%s,%d)\n", gbl->new_wd, reset_cols));
-    if (reset_cols)
+    if (reset_cols) {
+	int j;
 	for (j = 0; j < CCOL_MAX; j++)
 	    gbl->cmdcol[j] = 0;
+    }
 
     save_view(gbl);
     for (k = 0; k < maxview; k++) {
@@ -681,13 +682,13 @@ void
 openVIEW(RING * gbl)
 {
     if (maxview < PORT_MAX) {
-	int adj, r_head;
+	int r_head;
 
 	copy_view(gbl);
 	save_view(gbl);
 	if (maxview) {
-	    adj = (r_head = file2row(gbl->curfile) + 1)
-		- (mark_W - MINLIST);
+	    int adj = ((r_head = file2row(gbl->curfile) + 1)
+		       - (mark_W - MINLIST));
 
 	    if (adj > 0) {
 		if (mark_W + adj < (LINES - MINWORK))
@@ -843,11 +844,11 @@ markC(RING * gbl, int on)
     int col = gbl->cmdcol[CCOL_CMD] - gbl->Xbase;
 
     if (col >= 0) {
-	int y, x;
-
 	(void) move2row(gbl->curfile, col);
 
 	if (!on || (gbl->mrkfile < 0)) {
+	    int y, x;
+
 	    gbl->mrkfile = on ? (int) gbl->curfile : -1;
 
 	    getyx(stdscr, y, x);
@@ -883,12 +884,12 @@ lastVIEW(void)
 RING *
 row2VIEW(RING * gbl, int row)
 {
-    VIEW *vp;
-    unsigned n, nn;
+    unsigned n;
 
     for (n = 0; n < maxview; n++) {
-	vp = viewlist + n;
-	nn = ROW2FILE(vp, (unsigned) row);
+	VIEW *vp = viewlist + n;
+	unsigned nn = ROW2FILE(vp, (unsigned) row);
+
 	if (FILE_VISIBLE(vp, nn)) {
 	    curview = n;
 	    vp->curfile = nn;

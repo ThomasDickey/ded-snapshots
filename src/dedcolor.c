@@ -20,7 +20,7 @@
  */
 #include "ded.h"
 
-MODULE_ID("$Id: dedcolor.c,v 12.27 2025/01/07 01:22:07 tom Exp $")
+MODULE_ID("$Id: dedcolor.c,v 12.28 2026/12/05 00:30:11 tom Exp $")
 
 #if defined(HAVE_HAS_COLORS)
 
@@ -115,7 +115,6 @@ SaveColor(const KEYWORD * name, char *spec)
     int forg = default_foreground;
     int bakg = default_background;
     size_t n;
-    int found = FALSE;
     char *temp;
 
     /* patch: how can I get the values for color-pair #0? */
@@ -124,12 +123,13 @@ SaveColor(const KEYWORD * name, char *spec)
     /* build up the attribute+color */
     while (spec != NULL && *spec != EOS) {
 	char *next = strchr(spec, ';');
+	int found = FALSE;
+
 	if (next != NULL) {
 	    *next++ = EOS;
 	    (void) strclean(spec);
 	}
 	code = (int) strtol(spec, &temp, 10);
-	found = FALSE;
 	if (temp != spec) {	/* there's a number */
 	    found = TRUE;
 	    switch (code) {
@@ -244,7 +244,7 @@ SaveColor(const KEYWORD * name, char *spec)
 
 /* lookup a predefined keyword for the DIR_COLORS file */
 static const KEYWORD *
-FindKeyword(char *name)
+FindKeyword(const char *name)
 {
     /* *INDENT-OFF* */
     static const
@@ -280,11 +280,13 @@ static void
 ParseColorFile(void)
 {
     FILE *fp;
-    char bfr[BUFSIZ], *s;
-    const KEYWORD *p;
+    char bfr[BUFSIZ];
 
     if ((fp = fopen(color_file, "r")) != NULL) {
 	while (fgets(bfr, sizeof(bfr), fp) != NULL) {
+	    char *s;
+	    const KEYWORD *p;
+
 	    if ((s = strchr(bfr, '#')) != NULL)
 		*s = EOS;
 	    if (!strclean(bfr))
@@ -349,7 +351,7 @@ InitializeColors(void)
 
 /* returns true if the file is at least as accessible as the pattern */
 static int
-AtLeastAccessible(const char *pattern, Stat_t * sb)
+AtLeastAccessible(const char *pattern, const Stat_t * sb)
 {
     char temp[8], *match = temp;
 
@@ -376,8 +378,8 @@ static chtype
 AttributesOf(FLIST * entry)
 {
     KEYATTR *p;
-    Stat_t *sb = &(entry->s);
-    char *suffix = ftype2(entry->z_name);
+    const Stat_t *sb = &(entry->s);
+    const char *suffix = ftype2(entry->z_name);
     chtype attr = A_NORMAL;
 
     for (p = keypairs; p != NULL; p = p->next) {

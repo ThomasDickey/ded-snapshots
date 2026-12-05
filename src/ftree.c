@@ -144,7 +144,7 @@
 
 #include	<fcntl.h>
 
-MODULE_ID("$Id: ftree.c,v 12.85 2025/01/07 01:22:02 tom Exp $")
+MODULE_ID("$Id: ftree.c,v 12.86 2026/12/05 00:18:46 tom Exp $")
 
 #define	Null	(char *)0	/* some NULL's are simply 0 */
 
@@ -262,13 +262,13 @@ ok_rename(char *oldname, char *newname)
  * Show count while doing things which may be time-consuming.
  */
 static void
-fd_slow(int count, int base, char *pathname)
+fd_slow(int count, int base, const char *pathname)
 {
     static time_t last;
     time_t now = time((time_t *) 0);
-    int y, x;
 
     if ((count == 0) || (last != now)) {
+	int y, x;
 	getyx(stdscr, y, x);
 	move(PATH_ROW, 0);
 	PRINTW("%4d: ", count);
@@ -304,7 +304,7 @@ fd_alloc(void)
  * order to make it simple to display the tree.
  */
 static void
-fd_add_path(char path[MAXPATHLEN], char *validated)
+fd_add_path(char path[MAXPATHLEN], const char *validated)
 {
     int last = 0;		/* assume we start from root level */
     int order;
@@ -314,7 +314,7 @@ fd_add_path(char path[MAXPATHLEN], char *validated)
     char bfr[MAXPATHLEN];
     Stat_t sb;
     ENTRIES j;
-    FTREE *f;
+    const FTREE *f;
 
     if (strlen(path) >= sizeof(bfr))
 	return;
@@ -418,7 +418,7 @@ fd_find(const char *buffer, int cmd, int old)
     static REGEX_T expr;	/* regex-state/output           */
     static int ok_expr;
 
-    int snxt, tmp = old, skip, looped = 0;
+    int snxt;
 
     if (cmd == '?' || cmd == '/') {
 	if ((strchr) (buffer, (*gap))) {
@@ -442,7 +442,12 @@ fd_find(const char *buffer, int cmd, int old)
 
     if (ok_expr)
 	OLD_REGEX(expr);
+
     if ((ok_expr = NEW_REGEX(expr, dyn_string(pattern))) != 0) {
+	int looped = 0;
+	int tmp = old;
+	int skip;
+
 	do {
 	    if (looped++ && (tmp == old)) {
 		beep();
@@ -502,9 +507,10 @@ static int
 row2node(int row)
 {
     int node = showbase;
-    int j;
 
     if (node < showlast) {
+	int j;
+
 	for (j = LOSHOW; j < row; j++) {
 	    node++;
 	    while (!fd_show(node)) {
@@ -608,7 +614,7 @@ static int
 do_find(char *path)
 {
     char bfr[MAXPATHLEN];
-    int j, item, last = 0;
+    int j, last = 0;
 
     if (path == NULL || *path == EOS || strlen(path) >= sizeof(bfr))
 	return (-1);
@@ -618,11 +624,14 @@ do_find(char *path)
 	return (0);
 
     path += (TOP - 1);
+
     while (*path == *gap) {
-	char *name = ++path, *next = (strchr) (path, (*gap));
+	const char *name = ++path;
+	char *next = (strchr) (path, (*gap));
+	int item = 0;
+
 	if (next)
 	    *next = EOS;
-	item = 0;
 	for (j = last + 1; j <= FDlast; j++) {
 	    if (ftree[j].f_root == last) {
 		if (!strcmp(ftree[j].f_name, name)) {
@@ -714,7 +723,8 @@ ft_purge(RING * gbl)
     FDdiff += changed;
 
     if (changed) {		/* re-insert ring */
-	char tmp[MAXPATHLEN], *s;
+	char tmp[MAXPATHLEN];
+	const char *s;
 
 	(void) strcpy(tmp, gbl->new_wd);
 	for (j = 1; (s = ring_path(gbl, j)) != NULL; j++) {
@@ -833,7 +843,7 @@ ok_read(int fid, char *s, size_t ask, const char *msg)
 }
 
 static void
-read_ftree(char *the_file)
+read_ftree(const char *the_file)
 {
     Stat_t sb;
     int j;
@@ -924,8 +934,8 @@ read_ftree(char *the_file)
  *	3) the string-heap
  */
 void
-ft_read(char *first,		/* => string defining the initial directory */
-	char *tree_name)
+ft_read(const char *first,	/* => string defining the initial directory */
+	const char *tree_name)
 {
     int j;
 
@@ -970,12 +980,11 @@ fd_annotate(int node, char *buffer)
  * status line, moving to the common nodes only if the user directs so.
  */
 static int
-ft_show(char *path, char *home, int node, int level)
+ft_show(const char *path, const char *home, int node, int level)
 {
-    static char fmt[] = "%.*s";
+    static const char fmt[] = "%.*s";
     int j, k;
-    int row, count, limit;
-    const char *marker;
+    int row, limit;
     char bfr[BUFSIZ];
     char end[BUFSIZ];
 
@@ -1057,6 +1066,9 @@ ft_show(char *path, char *home, int node, int level)
     if (showdiff != FDdiff) {
 
 	for (j = showbase; j <= showlast; j++) {
+	    int count;
+	    const char *marker;
+
 	    if (!fd_show(j))
 		continue;
 	    move(row++, 0);
@@ -1261,7 +1273,7 @@ scroll_to(int node)
  * Scroll to current ring-entry
  */
 static int
-fd_ring(RING * gbl, char *path, int *row_, int *level_)
+fd_ring(const RING * gbl, char *path, int *row_, int *level_)
 {
     int newrow;
     char cwdpath[MAXPATHLEN];
@@ -1367,7 +1379,7 @@ downrow(ENTRIES node, int count, int level)
 static int
 is_sccs(int node)
 {
-    FTREE *f = &ftree[node];
+    const FTREE *f = &ftree[node];
     int code = FALSE;
 
     if (!strcmp(f->f_name, sccs_dir(Null, Null)))
@@ -2009,10 +2021,7 @@ ft_dump(char *msg)
 int
 ft_scan(RING * gbl, int node, int levels, int base)
 {
-    int found = FALSE;
     DIR *dp;
-    DirentT *d;
-    int count = 0;
     char bfr[MAXPATHLEN], *s_ = bfr;
 
     int interrupted = 0;
@@ -2020,9 +2029,13 @@ ft_scan(RING * gbl, int node, int levels, int base)
 
     s_ += strlen(fd_path(bfr, node));
 
-    if (chdir(bfr) < 0)
+    if (chdir(bfr) < 0) {
 	waitmsg(bfr);
-    else if ((dp = opendir(bfr)) != NULL) {
+    } else if ((dp = opendir(bfr)) != NULL) {
+	int found = FALSE;
+	int count = 0;
+	const DirentT *d;
+
 	ft_remove(bfr, TRUE, TRUE);
 	if (strcmp(bfr, zero))
 	    *s_++ = '/';
@@ -2106,7 +2119,7 @@ ft_set_levels(int row, int levels)
  * link.  In either (successful) case, add the name to the database.
  */
 int
-ft_stat(char *name, char *leaf)
+ft_stat(const char *name, const char *leaf)
 {
     Stat_t sb;
 

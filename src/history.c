@@ -18,7 +18,7 @@
 
 #include "ded.h"
 
-MODULE_ID("$Id: history.c,v 12.9 2025/01/07 01:22:02 tom Exp $")
+MODULE_ID("$Id: history.c,v 12.10 2026/12/05 00:13:33 tom Exp $")
 
 #define	MAX_AGE	20
 
@@ -48,7 +48,7 @@ dump_history(HIST * table, char *tag)
 #endif
 
 static int
-same_history(HIST * table, char *text)
+same_history(const HIST * table, const char *text)
 {
     if (table != NULL)
 	if (!strcmp(text, table->text))
@@ -57,7 +57,7 @@ same_history(HIST * table, char *text)
 }
 
 void
-put_history(HIST ** table, char *text)
+put_history(HIST ** table, const char *text)
 {
     if (table != NULL
 	&& text != NULL

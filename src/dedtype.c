@@ -61,7 +61,7 @@
 #define		DIR_PTYPES	/* includes directory-stuff */
 #include	"ded.h"
 
-MODULE_ID("$Id: dedtype.c,v 12.40 2025/01/07 01:19:21 tom Exp $")
+MODULE_ID("$Id: dedtype.c,v 12.41 2026/12/05 00:39:23 tom Exp $")
 
 typedef struct {
     OFF_T offset;
@@ -401,7 +401,6 @@ StartPage(int *infile,		/* in/out: current-line # */
 	  int skip,		/* in: # of lines to skip */
 	  int *eoff)		/* out: set iff we got eof */
 {
-    int c;
     int blank = (*infile == 0)
     || (*infile + 1 == LineAt[*infile].blank);
     int y = mark_W + 1;
@@ -414,6 +413,8 @@ StartPage(int *infile,		/* in/out: current-line # */
     *eoff = FALSE;
 
     for (;;) {
+	int c;
+
 	if ((c = GetC()) == EOF) {
 	    *eoff = TRUE;
 	    if (Tlen == 0)
@@ -509,10 +510,10 @@ IgnorePage(int infile)
  * Test if the current expression is equivalent to the last one.
  */
 static int
-SamePattern(char *expr)
+SamePattern(const char *expr)
 {
     static DYN *last;
-    char *s = dyn_string(last);
+    const char *s = dyn_string(last);
 
     if (s != NULL) {
 	if (*s != EOS) {
@@ -556,7 +557,7 @@ FindPattern(RING * gbl,
 	    int key)
 {
     int foo;
-    char *s;
+    const char *s;
     int next, save = *infile;
     static DYN *text;
     static HIST *History;
@@ -664,8 +665,7 @@ dedtype(RING * gbl,
 
     if (isdir && !OptBinary) {
 	DIR *dp;
-	DirentT *de;
-	char bfr[MAXPATHLEN];
+	const DirentT *de;
 # define INO_FMT "%5lu"
 	if ((InFile = tmpfile()) == NULL) {
 	    warn(gbl, "tmp-file");
@@ -673,6 +673,8 @@ dedtype(RING * gbl,
 	}
 	if ((dp = opendir(name)) != NULL) {
 	    while ((de = readdir(dp)) != NULL) {
+		char bfr[MAXPATHLEN];
+
 		(void) name2s(bfr,
 			      (int) NAMLEN(de),
 			      de->d_name,

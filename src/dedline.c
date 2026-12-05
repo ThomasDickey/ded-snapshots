@@ -61,7 +61,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedline.c,v 12.38 2025/01/07 01:22:07 tom Exp $")
+MODULE_ID("$Id: dedline.c,v 12.39 2026/12/05 00:38:15 tom Exp $")
 
 #define	CHMOD(n)	(gSTAT(n).st_mode & 07777)
 #define	OWNER(n)	((geteuid() == 0) || (gSTAT(x).st_uid == geteuid()))
@@ -159,7 +159,7 @@ subs_path(const char path[MAXPATHLEN], char result[MAXPATHLEN], const char *shor
 }
 
 static void
-subs_leaf(char leaf[MAXPATHLEN], char result[MAXPATHLEN])
+subs_leaf(const char leaf[MAXPATHLEN], char result[MAXPATHLEN])
 {
     char tmp[MAXPATHLEN];
     size_t len = strlen(leaf);
@@ -252,9 +252,9 @@ subslink(RING * gbl, char bfr[MAXPATHLEN], unsigned x)
     char tmp[MAXPATHLEN];
 
     if (strlen(bfr) < sizeof(tmp)) {
-	char *s = strcpy(tmp, bfr);
+	const char *s = strcpy(tmp, bfr);
 	char *d = bfr;
-	char *t;
+	const char *t;
 	while ((*d = *s) != EOS) {
 	    if (*s++ == '%') {
 		switch (*s++) {
@@ -337,7 +337,7 @@ change_protection(RING * gbl)
 static int
 day_of_month(time_t when)
 {
-    struct tm *tm = localtime(&when);
+    const struct tm *tm = localtime(&when);
     return tm->tm_mday;
 }
 
@@ -510,7 +510,7 @@ edittext(RING * gbl, int endc, int col, int len, char *bfr)
     int y = file2row(gbl->curfile);
     int code = TRUE;
     int limit = (int) strlen(bfr) + 2;
-    char *s;
+    const char *s;
 
 #ifdef	S_IFLNK
     int at_flag = (((endc == 'u') || (endc == 'g'))
@@ -565,11 +565,10 @@ void
 edit_uid(RING * gbl)
 {
 #if defined(HAVE_CHOWN)
-    unsigned j;
     int uid = (int) cSTAT.st_uid;
     int changed = FALSE;
     char bfr[BUFSIZ];
-    char *uid_s;
+    const char *uid_s;
 
     if (gbl->G_opt == 1) {
 	gbl->G_opt = 0;
@@ -580,6 +579,8 @@ edit_uid(RING * gbl)
     if ((strlen(uid_s) < sizeof(bfr))
 	&& EDITTEXT('u', CCOL_UID, UIDLEN, strcpy(bfr, uid_s))
 	&& (uid = s2uid(bfr)) >= 0) {
+	unsigned j;
+
 	(void) dedsigs(TRUE);	/* reset interrupt-count */
 	for_each_file(gbl, j) {
 	    if ((int) gSTAT(j).st_uid == uid)
@@ -612,11 +613,10 @@ void
 edit_gid(RING * gbl)
 {
 #if defined(HAVE_CHOWN)
-    unsigned j;
     int gid = (int) cSTAT.st_gid;
     int changed = FALSE;
     char bfr[BUFSIZ];
-    char *gid_s;
+    const char *gid_s;
 
     if (!gbl->G_opt) {
 	gbl->G_opt = 1;
@@ -627,6 +627,7 @@ edit_gid(RING * gbl)
     if ((strlen(gid_s) < sizeof(bfr))
 	&& EDITTEXT('g', CCOL_GID, UIDLEN, strcpy(bfr, gid_s))
 	&& (gid = s2gid(bfr)) >= 0) {
+	unsigned j;
 
 	(void) dedsigs(TRUE);	/* reset interrupt-count */
 	for_each_file(gbl, j) {
@@ -660,7 +661,6 @@ void
 editname(RING * gbl)
 {
     int changed = 0;
-    unsigned j;
     char bfr[MAXPATHLEN];
 
 #define	EDITNAME(n)	EDITTEXT('=', CCOL_NAME, sizeof(bfr), strcpy(bfr, n))
@@ -669,6 +669,8 @@ editname(RING * gbl)
 	&& EDITNAME(cNAME)
 	&& strcmp(cNAME, bfr)) {
 	if (dedname(gbl, (int) gbl->curfile, bfr) >= 0) {
+	    unsigned j;
+
 	    (void) dedsigs(TRUE);	/* reset interrupt count */
 	    hide_inline(TRUE);
 	    for_each_file(gbl, j) {
@@ -700,8 +702,7 @@ editname(RING * gbl)
 void
 editlink(RING * gbl, int cmd)
 {
-    int col, changed = 0;
-    unsigned j;
+    int changed = 0;
     char bfr[MAXPATHLEN];
 
     cmd_link = (cmd == '<');
@@ -712,7 +713,8 @@ editlink(RING * gbl, int cmd)
 	beep();
     else {
 	int restore = FALSE;
-	col = save_Xbase(gbl, gbl->cmdcol[CCOL_NAME]);
+	int col = save_Xbase(gbl, gbl->cmdcol[CCOL_NAME]);
+	unsigned j;
 
 	/* test if we must show substitution */
 	if (cmd_link) {
@@ -721,9 +723,12 @@ editlink(RING * gbl, int cmd)
 		    continue;
 		if (gFLAG(j) && gLTXT(j)
 		    && move2row(j, col)) {
-		    int y0, y1, x;
+		    int y0, x;
+
 		    getyx(stdscr, y0, x);
 		    if (COLS - x > 3) {
+			int y1;
+
 			(void) standout();
 			PRINTW("-> ");
 			(void) standend();

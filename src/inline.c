@@ -13,7 +13,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: inline.c,v 12.10 2025/01/07 01:20:39 tom Exp $")
+MODULE_ID("$Id: inline.c,v 12.11 2026/12/05 00:02:32 tom Exp $")
 
 #define	ITEM	struct	_item
 ITEM {
@@ -149,7 +149,7 @@ find_item(void)
 }
 
 static int
-redo_item(char *s)
+redo_item(const char *s)
 {
     ITEM *p = find_item();
     p->text = dyn_copy(p->text, s);
@@ -189,7 +189,8 @@ int
 up_inline(void)
 {
     ITEM *p = find_item();
-    char *s, *t = dyn_string(p->text);
+    const char *s;
+    const char *t = dyn_string(p->text);
 
     (void) dyn_trim1(p->text);
 
@@ -213,7 +214,7 @@ int
 down_inline(void)
 {
     ITEM *p = find_item();
-    char *s;
+    const char *s;
 
     (void) dyn_trim1(p->text);
 

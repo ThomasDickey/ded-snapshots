@@ -60,7 +60,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: dedring.c,v 12.26 2025/01/07 01:19:00 tom Exp $")
+MODULE_ID("$Id: dedring.c,v 12.27 2026/12/05 00:44:05 tom Exp $")
 
 #define	CMP_PATH(a,b)	pathcmp(a, b->new_wd)
 
@@ -151,7 +151,7 @@ ring_copy(RING * dst, RING * src)
  * Find the insertion-point for a path, assuming that it is not in the ring.
  */
 static RING *
-FindInsert(char *path)
+FindInsert(const char *path)
 {
     RING *p = ring, *q = NULL;
     while (p) {
@@ -224,7 +224,7 @@ Insert(RING * gbl, char *path, char *pattern)
  * delinked-structure.
  */
 static RING *
-DeLink(char *path)
+DeLink(const char *path)
 {
     RING *p = ring_get(path), *q = ring;
 
@@ -246,7 +246,7 @@ DeLink(char *path)
  * Release storage for a given entry in the directory-list
  */
 static void
-Remove(char *path)
+Remove(const char *path)
 {
     RING *p;
 
@@ -270,7 +270,7 @@ Remove(char *path)
  * Scroll forward through the directory-list past the given pathname
  */
 static RING *
-ring_fwd(char *path)
+ring_fwd(const char *path)
 {
     RING *p;
 
@@ -291,7 +291,7 @@ ring_fwd(char *path)
  * Scroll backward through the directory list, immediately before the given path
  */
 static RING *
-ring_bak(char *path)
+ring_bak(const char *path)
 {
     RING *p, *q;
 
@@ -517,15 +517,15 @@ dedring(RING * gbl,		/* current/reference data */
 RING *
 ring_pointer(RING * gbl, int count)
 {
-    char *path = gbl->new_wd;
-    RING *oldp = gbl;
+    const char *path = gbl->new_wd;
+    const RING *oldp = gbl;
     RING *newp = gbl;
 
     while (count != 0) {
 	if (count > 0) {
 	    newp = ring_fwd(path);
 	    count--;
-	} else if (count < 0) {
+	} else {
 	    newp = ring_bak(path);
 	    count++;
 	}
@@ -553,17 +553,17 @@ ring_path(RING * gbl, int count)
  * remove/insert the entry to move it.
  */
 void
-ring_rename(RING * gbl, char *oldname, char *newname)
+ring_rename(RING * gbl, const char *oldname, const char *newname)
 {
     RING *p, *q;
-    RING *mark = NULL;
-    int len, n;
+    const RING *mark = NULL;
+    int n;
     char oldtemp[MAXPATHLEN];
     char newtemp[MAXPATHLEN];
     char tmp[MAXPATHLEN];
 
-    abspath(oldname = pathcat2(oldtemp, gbl->new_wd, oldname));
-    abspath(newname = pathcat2(newtemp, gbl->new_wd, newname));
+    oldname = abspath(pathcat2(oldtemp, gbl->new_wd, oldname));
+    newname = abspath(pathcat2(newtemp, gbl->new_wd, newname));
 
     dump_comment(("ring_rename\n"));
     dump_comment(("...old:%s\n", oldname));
@@ -571,6 +571,8 @@ ring_rename(RING * gbl, char *oldname, char *newname)
     dump_ring((gbl, "before"));
 
     for (p = ring; (p != NULL) && (p != mark); p = q) {
+	int len;
+
 	q = p->_link;
 	if ((len = is_subpath(oldname, p->new_wd)) >= 0) {
 
@@ -579,7 +581,7 @@ ring_rename(RING * gbl, char *oldname, char *newname)
 	    InsertAfter(FindInsert(p->new_wd), p);
 
 	    for (n = 0; n < p->top_argc; n++) {
-		char *s = p->top_argv[n];
+		const char *s = p->top_argv[n];
 		char tmp2[MAXPATHLEN];
 
 		if ((len = is_subpath(oldname, s)) < 0)

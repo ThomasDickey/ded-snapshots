@@ -22,7 +22,7 @@
  */
 #include	"ded.h"
 
-MODULE_ID("$Id: dedread.c,v 12.11 2025/01/07 01:18:13 tom Exp $")
+MODULE_ID("$Id: dedread.c,v 12.12 2026/12/04 21:54:52 tom Exp $")
 
 int
 dedread(RING * gbl, char **pattern_, int change_needed)
@@ -31,7 +31,7 @@ dedread(RING * gbl, char **pattern_, int change_needed)
     static DYN *text;
     static HIST *History;
 
-    char *s;
+    const char *s;
     REGEX_T expr;
 
     set_dedblip(gbl);
@@ -93,7 +93,7 @@ init_scan(RING * gbl)
  * Returns true if the given name was selectable by the current read-expression
  */
 int
-ok_scan(RING * gbl, char *name)
+ok_scan(const RING * gbl, const char *name)
 {
     if (gbl->toscan != NULL)
 	return (GOT_REGEX(gbl->scan_expr, name) != 0);

@@ -1,8 +1,8 @@
 Summary: directory editor
 %define AppProgram ded
 %define AppVersion 12.x
-%define AppRelease 20261128
-# $Id: ded-12.0.spec,v 1.42 2026/11/28 11:39:47 tom Exp $
+%define AppRelease 20261204
+# $Id: ded-12.0.spec,v 1.43 2026/12/05 02:17:33 tom Exp $
 Name: %{AppProgram}
 Version: %{AppVersion}
 Release: %{AppRelease}
@@ -51,8 +51,8 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %changelog
 # each patch should add its ChangeLog entries here
 
-* Sat Nov 28 2026 Thomas E. Dickey
-- testing ded 12.x-20261128
+* Fri Dec 04 2026 Thomas E. Dickey
+- testing ded 12.x-20261204
 
 * Thu Jan 19 2023 Thomas Dickey
 - build against td_lib package rather than side-by-side configuration

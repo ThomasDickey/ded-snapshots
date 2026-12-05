@@ -25,7 +25,7 @@
  */
 #include	"ded.h"
 
-MODULE_ID("$Id: dedfind.c,v 12.15 2025/01/07 01:17:25 tom Exp $")
+MODULE_ID("$Id: dedfind.c,v 12.16 2026/12/05 00:32:05 tom Exp $")
 
 void
 dedfind(RING * gbl, int key)
@@ -35,9 +35,8 @@ dedfind(RING * gbl, int key)
     static REGEX_T expr;
     static int ok_expr;
     static int order = 1;	/* saves last legal search order */
-    char *s;
-    unsigned j;
-    int found, next = order;
+    const char *s;
+    int next = order;
 
     if (key == '/' || key == '?') {
 	dyn_init(&text, BUFSIZ);
@@ -73,6 +72,9 @@ dedfind(RING * gbl, int key)
 	}
     }
     if (ok_expr) {
+	unsigned j;
+	int found = FALSE;
+
 	for (j = gbl->curfile;;) {
 	    if (next > 0) {
 		if ((j += (unsigned) next) >= gbl->numfiles)

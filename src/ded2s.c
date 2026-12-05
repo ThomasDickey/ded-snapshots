@@ -62,7 +62,7 @@
 #include	"ded.h"
 #include	<rcsdefs.h>
 
-MODULE_ID("$Id: ded2s.c,v 12.36 2025/01/07 01:17:25 tom Exp $")
+MODULE_ID("$Id: ded2s.c,v 12.37 2026/12/04 21:52:13 tom Exp $")
 
 #if defined(MAJOR_IN_MKDEV)
 #  include	<sys/mkdev.h>
@@ -128,7 +128,7 @@ time2s(char *bfr, time_t fdate, int option)
 	(void) strcpy(bfr, t);
     } else {
 	if (midnite == 0) {
-	    struct tm *p = localtime(&now);
+	    const struct tm *p = localtime(&now);
 	    midnite = now	/* compute next 00:00:00 time */
 		+ (23 - p->tm_hour) * HOUR
 		+ (59 - p->tm_min) * 60
@@ -175,7 +175,7 @@ ded2s(RING * gbl, int inx, char *bfr, int len)
     unsigned mj;
     int c;
     const char *temp;
-    char *name = f_->z_name;
+    const char *name = f_->z_name;
     char *base = bfr;
 
     /* Translate the filemode (type+protection) */
@@ -363,7 +363,7 @@ ded2s(RING * gbl, int inx, char *bfr, int len)
 }
 
 int
-ded_access(Stat_t * s,
+ded_access(const Stat_t * s,
 	   mode_t mask)		/* one of S_IXUSR, S_IRUSR, S_IWUSR */
 {
     int result;

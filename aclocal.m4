@@ -1,4 +1,4 @@
-dnl $Id: aclocal.m4,v 12.44 2026/11/29 01:42:14 tom Exp $
+dnl $Id: aclocal.m4,v 12.46 2026/12/05 01:18:22 tom Exp $
 dnl Macros for DED configure script.
 dnl vi:set ts=4:
 dnl ---------------------------------------------------------------------------
@@ -8,28 +8,27 @@ dnl
 dnl                         All Rights Reserved
 dnl
 dnl Permission is hereby granted, free of charge, to any person obtaining a
-dnl copy of this software and associated documentation files (the
-dnl "Software"), to deal in the Software without restriction, including
-dnl without limitation the rights to use, copy, modify, merge, publish,
-dnl distribute, sublicense, and/or sell copies of the Software, and to
-dnl permit persons to whom the Software is furnished to do so, subject to
-dnl the following conditions:
+dnl copy of this software and associated documentation files (the "Software"),
+dnl to deal in the Software without restriction, including without limitation
+dnl the rights to use, copy, modify, merge, publish, distribute, distribute
+dnl with modifications, sublicense, and/or sell copies of the Software, and to
+dnl permit persons to whom the Software is furnished to do so, subject to the
+dnl following conditions:
 dnl
-dnl The above copyright notice and this permission notice shall be included
-dnl in all copies or substantial portions of the Software.
+dnl The above copyright notice and this permission notice shall be included in
+dnl all copies or substantial portions of the Software.
 dnl
-dnl THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-dnl OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-dnl MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-dnl IN NO EVENT SHALL THE ABOVE LISTED COPYRIGHT HOLDER(S) BE LIABLE FOR ANY
-dnl CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-dnl TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-dnl SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+dnl THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+dnl IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+dnl FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+dnl THE ABOVE COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+dnl LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+dnl FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+dnl DEALINGS IN THE SOFTWARE.
 dnl
 dnl Except as contained in this notice, the name(s) of the above copyright
-dnl holders shall not be used in advertising or otherwise to promote the
-dnl sale, use or other dealings in this Software without prior written
-dnl authorization.
+dnl holders shall not be used in advertising or otherwise to promote the sale,
+dnl use or other dealings in this Software without prior written authorization.
 dnl
 dnl ---------------------------------------------------------------------------
 dnl See
@@ -633,7 +632,7 @@ fi
 ])
 ])dnl
 dnl ---------------------------------------------------------------------------
-dnl CF_FIND_TDLIB version: 18 updated: 2026/11/28 20:30:37
+dnl CF_FIND_TDLIB version: 19 updated: 2026/12/04 20:02:53
 dnl -------------
 dnl Locate TD_LIB, which is available in one of these configurations:
 dnl a) installed, with headers, library and include-file for make
@@ -650,7 +649,17 @@ dnl
 AC_DEFUN([CF_FIND_TDLIB],
 [AC_REQUIRE([CF_PKG_CONFIG])
 
-if test "$PKG_CONFIG" != none
+AC_MSG_CHECKING(if you want to use locally-built td_lib)
+CF_ARG_ENABLE(local-tdlib,
+	[  --enable-local-tdlib    enable C11 _Noreturn feature for diagnostics],
+	[enable_local_tdlib=yes],
+	[enable_local_tdlib=no])
+AC_MSG_RESULT($enable_local_tdlib)
+
+if test "$enable_local_tdlib" = yes
+then
+	cf_cv_tdlib_package=no
+elif test "$PKG_CONFIG" != none
 then
 	cf_package=td_lib
 	AC_MSG_CHECKING(for $cf_package package file)
@@ -1211,7 +1220,7 @@ dnl https://pubs.opengroup.org/onlinepubs/009695399/utilities/make.html
 dnl
 dnl If a target or prerequisite contains parentheses, it shall be treated as a
 dnl member of an archive library.  For the lib( member .o) expression lib
-dnl refers to the name of the archive library and member .o to the member name. 
+dnl refers to the name of the archive library and member .o to the member name.
 dnl The application shall ensure that the member is an object file with the .o
 dnl suffix.  The modification time of the expression is the modification time
 dnl for the member as kept in the archive library; see ar.  The .a suffix shall

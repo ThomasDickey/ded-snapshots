@@ -1,8 +1,9 @@
 dnl Process this file with 'autoconf' to produce a 'configure' script
-dnl $Id: configure.in,v 12.13 2025/09/28 21:47:18 tom Exp $
-AC_REVISION($Revision: 12.13 $)
+dnl $Id: configure.in,v 12.14 2026/12/02 01:21:54 tom Exp $
+AC_REVISION($Revision: 12.14 $)
 AC_PREREQ(2.52.20200802)
-AC_INIT(src/ded.hlp)
+AC_INIT
+AC_CONFIG_SRCDIR([src/ded.hlp])
 CF_CHECK_CACHE
 
 CF_WITH_SYSTYPE
@@ -37,15 +38,17 @@ CF_ENABLE_WARNINGS
 
 ### Program locations
 
-AC_OUTPUT( \
+AC_CONFIG_FILES([\
 	makefile \
 	src/makefile \
 	test/makefile \
-	user/makefile,[
+	user/makefile])dnl
+AC_CONFIG_COMMANDS([default],[
 CF_SRC_MAKEFILE($srcdir,src)
 ],[
 	AWK="$AWK"
 	cf_cv_ar_rules="$cf_cv_ar_rules"
 	make_include_left="$make_include_left"
 	make_include_right="$make_include_right"
-])
+])dnl
+AC_OUTPUT
