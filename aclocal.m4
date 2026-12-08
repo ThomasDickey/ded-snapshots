@@ -1,4 +1,4 @@
-dnl $Id: aclocal.m4,v 12.46 2026/12/05 01:18:22 tom Exp $
+dnl $Id: aclocal.m4,v 12.47 2026/12/07 21:48:23 tom Exp $
 dnl Macros for DED configure script.
 dnl vi:set ts=4:
 dnl ---------------------------------------------------------------------------
@@ -1356,6 +1356,50 @@ AC_SUBST(make_include_left)
 AC_SUBST(make_include_right)
 ])dnl
 dnl ---------------------------------------------------------------------------
+dnl CF_MAKE_NOTPARALLEL version: 1 updated: 2026/12/03 17:08:46
+dnl -------------------
+dnl Check if the make-program handles a ".NOTPARALLEL" target, which can be
+dnl used to force serialization of a target.  It is used by ded, which uses
+dnl library archive targets (see CF_MAKE_AR_RULES).
+dnl
+dnl The ".NOTPARALLEL" feature was proposed in 2020 here
+dnl     https://www.austingroupbugs.net/view.php?id=1437
+dnl and was scheduled for release in P1003.1 Issue 8 (late 2022), and finally
+dnl released mid-June 2024.
+dnl
+dnl + This was in the initial NetBSD import from 386bsd in March 1993.
+dnl + The feature was adapted for GNU make (in November 1999)
+AC_DEFUN([CF_MAKE_NOTPARALLEL],[
+AC_CACHE_CHECK(for ".NOTPARALLEL" make-support, cf_cv_make_NOTPARALLEL,[
+cf_cv_make_NOTPARALLEL=yes
+	rm -rf conftest*
+	(
+		mkdir conftest || exit 1
+		cd conftest
+		cat >makefile <<'CF_EOF'
+.NOTPARALLEL: always
+DATA=0
+always:	always.out
+	@echo "** making [$]@ [$](DATA)"
+always.out:
+	@echo "** making [$]@ [$](DATA)"
+	echo [$](DATA) > [$]@
+CF_EOF
+	${MAKE:-make} always
+	test -f always.out && echo "yes" > ../conftest.tmp
+	test -f always.out || echo "no" > ../conftest.tmp
+	) >&AS_MESSAGE_LOG_FD 2>&1
+	cf_cv_make_NOTPARALLEL="`cat conftest.tmp`"
+	rm -rf conftest*
+])
+MAKE_NO_NOTPARALLEL="#"
+MAKE_NOTPARALLEL="#"
+test "x$cf_cv_make_NOTPARALLEL" = xyes && MAKE_NOTPARALLEL=
+test "x$cf_cv_make_NOTPARALLEL" != xyes && MAKE_NO_NOTPARALLEL=
+AC_SUBST(MAKE_NO_NOTPARALLEL)
+AC_SUBST(MAKE_NOTPARALLEL)
+])dnl
+dnl ---------------------------------------------------------------------------
 dnl CF_MSG_LOG version: 6 updated: 2025/12/14 17:51:46
 dnl ----------
 dnl Write a debug message to config.log, along with the line number in the
@@ -1501,12 +1545,15 @@ $1=`echo "$2" | \
 		-e 's/-[[UD]]'"$3"'\(=[[^ 	]]*\)\?[$]//g'`
 ])dnl
 dnl ---------------------------------------------------------------------------
-dnl CF_SRC_MAKEFILE version: 9 updated: 2025/09/28 13:52:37
+dnl CF_SRC_MAKEFILE version: 10 updated: 2026/12/07 16:47:38
 dnl ---------------
 dnl Append predefined lists to $2/makefile, given a path to a directory that
 dnl has a 'modules' file in $1.
 dnl
-dnl The library is named $Z, to avoid problems with parentheses.
+dnl The library is named $Z, to avoid problems with parentheses.  If the
+dnl configure script uses CF_MAKE_AR_RULES, that sets $cf_cv_ar_rules to
+dnl build a library.  In that case, mark it with ".NOTPARALLEL", since neither
+dnl gmake or bmake handle that.
 AC_DEFUN([CF_SRC_MAKEFILE],
 [
 cf_mod=$1/$2/modules
@@ -1529,6 +1576,8 @@ END	{
 	}
 '
 	if test "$cf_cv_ar_rules" = yes ; then
+		test -z "$cf_cv_make_NOTPARALLEL" \
+		&& AC_MSG_ERROR(missing prerequisite [[CF_MAKE_NOTPARALLEL]])
 ${AWK:-awk} <$cf_mod >>$cf_out '
 BEGIN	{
 		found = 0;
@@ -1543,6 +1592,11 @@ BEGIN	{
 	}
 END	{
 		print ""
+		if ( found == 1 )
+		{
+			marker = ENVIRON[MAKE_NOTPARALLEL];
+			printf "\n%s.NOTPARALLEL: $Z\n", marker;
+		}
 	}
 '
 	else

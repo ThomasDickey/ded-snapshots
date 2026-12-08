@@ -1,3 +1,15 @@
+2026-12-07  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/ded-12.0.spec: use SPDX name for license
+
+	* src/showpath.c: gcc-warning
+
+	* package/debian/changelog, package/ded-12.0.spec: bump
+
+	* configure: regen
+
+	* aclocal.m4, configure.in: use CF_MAKE_NOTPARALLEL for ded
+
 2026-12-04  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/debian/changelog, package/ded-12.0.spec: bump

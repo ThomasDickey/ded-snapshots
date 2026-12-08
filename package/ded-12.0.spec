@@ -1,12 +1,12 @@
 Summary: directory editor
 %define AppProgram ded
 %define AppVersion 12.x
-%define AppRelease 20261204
-# $Id: ded-12.0.spec,v 1.43 2026/12/05 02:17:33 tom Exp $
+%define AppRelease 20261207
+# $Id: ded-12.0.spec,v 1.45 2026/12/08 01:08:54 tom Exp $
 Name: %{AppProgram}
 Version: %{AppVersion}
 Release: %{AppRelease}
-License: MIT-X11
+License: X11 License Distribution Modification Variant
 Group: System Environment/Shells
 URL: https://invisible-island.net/ded
 Source0: https://invisible-island.net/archives/ded/%{AppProgram}-%{AppRelease}.tgz
@@ -51,8 +51,8 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %changelog
 # each patch should add its ChangeLog entries here
 
-* Fri Dec 04 2026 Thomas E. Dickey
-- testing ded 12.x-20261204
+* Mon Dec 07 2026 Thomas E. Dickey
+- testing ded 12.x-20261207
 
 * Thu Jan 19 2023 Thomas Dickey
 - build against td_lib package rather than side-by-side configuration

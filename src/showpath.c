@@ -22,7 +22,7 @@
 
 #include	"ded.h"
 
-MODULE_ID("$Id: showpath.c,v 12.14 2026/12/04 23:56:31 tom Exp $")
+MODULE_ID("$Id: showpath.c,v 12.15 2026/12/07 22:06:57 tom Exp $")
 
 #define	DOTLEN	((int)sizeof(ellipsis)-1)
 
@@ -42,7 +42,7 @@ showpath(const char *path,	/* pathname to display */
     int left = 0;
     int hilite = FALSE;
     const char *d = s + len;
-    char *t;
+    const char *t;
     int y, x;
 
     if (len_host == 0) {
